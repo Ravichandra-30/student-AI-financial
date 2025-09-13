@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=import React, { useState, useEffect } from "react";
+
+// Mock data (replace with real API integration)
+const mockExpenses = [
+  { id: 1, description: "Grocery Store", amount: 120, category: "Groceries" },
+  { id: 2, description: "Electricity Bill", amount: 75, category: "Utilities" },
+  { id: 3, description: "Netflix", amount: 15, category: "Entertainment" },
+];
+
+const mockPredictions = {
+  nextMonthSpend: 1500,
+  categoriesAtRisk: ["Dining", "Shopping"],
+};
+
+const mockGoals = [
+  { id: 1, title: "Vacation Fund", target: 2000, progress: 1200 },
+  { id: 2, title: "Emergency Savings", target: 5000, progress: 3500 },
+];
+
+const mockBudgetAlerts = [
+  { id: 1, category: "Dining", message: "Approaching budget limit" },
+  { id: 2, category: "Shopping", message: "Exceeded budget limit" },
+];
+
+function ExpenseList({ expenses }) {
+  return (
+    <div>
+      <h3>Expenses</h3>
+      <ul>
+        {expenses.map((e) => (
+          <li key={e.id}>
+            {e.description} - ${e.amount} <em>({e.category})</em>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function PredictiveSpending({ data }) {
+  return (
+    <div>
+      <h3>Predictive Spending Analysis</h3>
+      <p>Next Month Estimated Spend: ${data.nextMonthSpend}</p>
+      <p>
+        Categories at Risk:{" "}
+        {data.categoriesAtRisk.length > 0
+          ? data.categoriesAtRisk.join(", ")
+          : "None"}
+      </p>
+    </div>
+  );
+}
+
+function GoalTracker({ goals }) {
+  return (
+    <div>
+      <h3>Goal Tracking</h3>
+      <ul>
+        {goals.map((goal) => {
+          const progressPercent = Math.min(
+            (goal.progress / goal.target) * 100,
+            100
+          );
+          return (
+            <li key={goal.id}>
+              <strong>{goal.title}</strong> - ${goal.progress} / ${goal.target}
+              <div
+                style={{
+                  background: "#ddd",
+                  width: "100%",
+                  height: 10,
+                  borderRadius: 5,
+                  marginTop: 5,
+                }}
+              >
+                <div
+                  style={{
+                    background: "#4caf50",
+                    width: `${progressPercent}%`,
+                    height: "100%",
+                    borderRadius: 5,
+                  }}
+                ></div>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+function BudgetAlerts({ alerts }) {
+  return (
+    <div>
+      <h3>Budget Alerts</h3>
+      <ul>
+        {alerts.map((alert) => (
+          <li key={alert.id} style={{ color: "red" }}>
+            <strong>{alert.category}:</strong> {alert.message}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default function FinanceDashboard() {
+  const [expenses, setExpenses] = useState([]);
+  const [predictions, setPredictions] = useState({});
+  const [goals, setGoals] = useState([]);
+  const [alerts, setAlerts] = useState([]);
+
+  // Simulate fetching data
+  useEffect(() => {
+    setExpenses(mockExpenses);
+    setPredictions(mockPredictions);
+    setGoals(mockGoals);
+    setAlerts(mockBudgetAlerts);
+  }, []);
+
+  return (
+    <div style={{ fontFamily: "Arial, sans-serif", padding: 20, maxWidth: 800, margin: "auto" }}>
+      <h1>AI Financial Tool Dashboard</h1>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr",
+          gap: 20,
+          marginTop: 20,
+        }}
+      >
+        <div style={{ gridColumn: "span 1" }}>
+          <ExpenseList expenses={expenses} />
+        </div>
+        <div style={{ gridColumn: "span 1" }}>
+          <PredictiveSpending data={predictions} />
+        </div>
+        <div style={{ gridColumn: "span 2" }}>
+          <GoalTracker goals={goals} />
+        </div>
+        <div style={{ gridColumn: "span 2" }}>
+          <BudgetAlerts alerts={alerts} />
+        </div>
+      </div>
+    </div>
+  );
+}
+, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+</html>
